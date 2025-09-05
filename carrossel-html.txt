@@ -1,0 +1,53 @@
+<!-- Radios de controle -->
+<input type="radio" name="slide" id="s1" checked>
+<input type="radio" name="slide" id="s2">
+<input type="radio" name="slide" id="s3">
+<input type="radio" name="slide" id="s4">
+<input type="radio" name="slide" id="s5">
+
+<div class="carrossel">
+  <!-- Slides -->
+  <div class="slides">
+    <div class="slide"><img src="images/pizza1.jpg" alt="Pizza 1"></div>
+    <div class="slide"><img src="images/pizza2.jpg" alt="Pizza 2"></div>
+    <div class="slide"><img src="images/pizza3.jpg" alt="Pizza 3"></div>
+    <div class="slide"><img src="images/pizza4.jpg" alt="Pizza 4"></div>
+    <div class="slide"><img src="images/pizza5.png" alt="Pizza 5"></div>
+  </div>
+
+  <!-- Navegação com bolinhas -->
+  <div class="navegacao">
+    <label for="s1"></label>
+    <label for="s2"></label>
+    <label for="s3"></label>
+    <label for="s4"></label>
+    <label for="s5"></label>
+  </div>
+
+  <!-- Setas -->
+  <button class="seta prev" onclick="prevSlide()">‹</button>
+  <button class="seta next" onclick="nextSlide()">›</button>
+</div>
+
+<script>
+  function getCurrentSlide() {
+    for (let i = 1; i <= 5; i++) {
+      if (document.getElementById('s' + i).checked) {
+        return i;
+      }
+    }
+    return 1;
+  }
+
+  function nextSlide() {
+    const current = getCurrentSlide();
+    const next = current === 5 ? 1 : current + 1;
+    document.getElementById('s' + next).checked = true;
+  }
+
+  function prevSlide() {
+    const current = getCurrentSlide();
+    const prev = current === 1 ? 5 : current - 1;
+    document.getElementById('s' + prev).checked = true;
+  }
+</script>

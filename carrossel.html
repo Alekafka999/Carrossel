@@ -1,0 +1,166 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrossel CSS com Navegação</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f1f1f1;
+      font-family: Arial, sans-serif;
+    }
+
+    .carrossel {
+      position: relative;
+      width: 80%;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .slides {
+      display: flex;
+      width: 500%;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      width: 20%;
+      flex-shrink: 0;
+      height: 300px;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Esconde os radios */
+    input[type=radio] {
+      display: none;
+    }
+
+    /* Move os slides */
+    #s1:checked ~ .carrossel .slides { transform: translateX(0%); }
+    #s2:checked ~ .carrossel .slides { transform: translateX(-20%); }
+    #s3:checked ~ .carrossel .slides { transform: translateX(-40%); }
+    #s4:checked ~ .carrossel .slides { transform: translateX(-60%); }
+    #s5:checked ~ .carrossel .slides { transform: translateX(-80%); }
+
+    /* Botões de navegação (bolinhas) */
+    .navegacao {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .navegacao label {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #s1:checked ~ .carrossel .navegacao label[for="s1"],
+    #s2:checked ~ .carrossel .navegacao label[for="s2"],
+    #s3:checked ~ .carrossel .navegacao label[for="s3"],
+    #s4:checked ~ .carrossel .navegacao label[for="s4"],
+    #s5:checked ~ .carrossel .navegacao label[for="s5"] {
+      background: white;
+    }
+
+    /* Botões de seta */
+    .seta {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.3s;
+      z-index: 10;
+    }
+
+    .seta:hover {
+      background: rgba(0,0,0,0.8);
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+  </style>
+</head>
+<body>
+  <!-- Radios de controle -->
+  <input type="radio" name="slide" id="s1" checked>
+  <input type="radio" name="slide" id="s2">
+  <input type="radio" name="slide" id="s3">
+  <input type="radio" name="slide" id="s4">
+  <input type="radio" name="slide" id="s5">
+
+  <div class="carrossel">
+    <!-- Slides -->
+    <div class="slides">
+      <div class="slide"><img src="images/pizza1.jpg" alt="Pizza 1"></div>
+      <div class="slide"><img src="images/pizza2.jpg" alt="Pizza 2"></div>
+      <div class="slide"><img src="images/pizza3.jpg" alt="Pizza 3"></div>
+      <div class="slide"><img src="images/pizza4.jpg" alt="Pizza 4"></div>
+      <div class="slide"><img src="images/pizza5.png" alt="Pizza 5"></div>
+    </div>
+
+    <!-- Navegação com bolinhas -->
+    <div class="navegacao">
+      <label for="s1"></label>
+      <label for="s2"></label>
+      <label for="s3"></label>
+      <label for="s4"></label>
+      <label for="s5"></label>
+    </div>
+
+    <!-- Setas -->
+    <button class="seta prev" onclick="prevSlide()">‹</button>
+    <button class="seta next" onclick="nextSlide()">›</button>
+  </div>
+  <script>
+    function getCurrentSlide() {
+      for (let i = 1; i <= 5; i++) {
+        if (document.getElementById('s' + i).checked) {
+          return i;
+        }
+      }
+      return 1;
+    }
+
+    function nextSlide() {
+      const current = getCurrentSlide();
+      const next = current === 5 ? 1 : current + 1;
+      document.getElementById('s' + next).checked = true;
+    }
+
+    function prevSlide() {
+      const current = getCurrentSlide();
+      const prev = current === 1 ? 5 : current - 1;
+      document.getElementById('s' + prev).checked = true;
+    }
+  </script>
+</body>
+</html>
